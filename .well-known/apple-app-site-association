@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2ZGXHR22SC.com.turki.familyTreeApp"],
+        "components": [
+          { "/": "/open/*", "comment": "روابط مشاركة الأخبار والآثار" },
+          { "/": "/open", "comment": "بدون الشرطة الأخيرة" }
+        ]
+      }
+    ]
+  }
+}

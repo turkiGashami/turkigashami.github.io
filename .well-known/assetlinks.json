@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.turki.familyTreeApp",
+      "sha256_cert_fingerprints": [
+        "77:EC:9D:55:46:1B:4D:B6:93:CC:A7:AD:93:B2:23:57:C5:57:AC:69:8E:65:96:5E:94:A1:E3:A9:2A:2A:50:03"
+      ]
+    }
+  }
+]

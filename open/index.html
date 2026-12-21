@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-itunes-app" content="app-id=6761540824">
+<title>افتح في تطبيق عائلة القشعمي</title>
+<meta property="og:title" content="عائلة القشعمي">
+<meta property="og:description" content="محتوى خاص بأفراد العائلة — افتحه في التطبيق">
+<style>
+  :root { --gold:#C8961E; --dark:#3b2a10; --cream:#FAF6EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         font-family:-apple-system, "SF Arabic", "Segoe UI", Tahoma, sans-serif;
+         background:linear-gradient(160deg,#2b1d08 0%,#6b4a12 55%,#C8961E 100%); color:var(--dark); padding:20px; }
+  .card { background:var(--cream); border-radius:24px; max-width:420px; width:100%; padding:32px 24px;
+          text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .logo { width:72px; height:72px; border-radius:18px; margin:0 auto 14px; display:flex; align-items:center;
+          justify-content:center; background:var(--gold); color:#fff; font-size:36px; font-weight:800; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  p { margin:0 0 22px; line-height:1.7; color:#5b4a30; font-size:15px; }
+  .btn { display:block; text-decoration:none; border-radius:14px; padding:14px 16px; font-size:16px;
+         font-weight:700; margin:10px 0; }
+  .primary { background:var(--gold); color:#fff; }
+  .store { background:#111; color:#fff; }
+  .note { font-size:12px; color:#8a7a5c; margin-top:18px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">ق</div>
+    <h1 id="title">محتوى مشارك من العائلة</h1>
+    <p>هذا الرابط يفتح <strong>تطبيق عائلة القشعمي</strong>. المحتوى متاح لأفراد العائلة المسجلين فقط بعد تسجيل الدخول.</p>
+
+    <a id="open" class="btn primary hidden" href="#">افتح في التطبيق</a>
+    <a id="ios" class="btn store" href="https://apps.apple.com/app/id6761540824">تحميل من App Store</a>
+    <a id="android" class="btn store" href="https://play.google.com/store/apps/details?id=com.turki.familyTreeApp">تحميل من Google Play</a>
+
+    <div class="note">إن لم يكن التطبيق مثبتاً، حمّله ثم افتح الرابط مرة أخرى.</div>
+  </main>
+<script>
+(function () {
+  // الرابط يحمل نوع العنصر ومعرّفه فقط — لا محتوى يُجلب أو يُعرض هنا
+  var q = new URLSearchParams(location.search);
+  var t = q.get('t'), id = q.get('id');
+  var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var valid = (t === 'news' || t === 'biography') && uuid.test(id || '');
+  if (t === 'news') document.getElementById('title').textContent = 'خبر مشارك من العائلة';
+  if (t === 'biography') document.getElementById('title').textContent = 'أثر مشارك من العائلة';
+
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isAndroid) document.getElementById('ios').classList.add('hidden');
+  if (isIOS) document.getElementById('android').classList.add('hidden');
+
+  if (!valid) return;
+  var params = 't=' + encodeURIComponent(t) + '&id=' + encodeURIComponent(id);
+  var openBtn = document.getElementById('open');
+  if (isAndroid) {
+    // intent:// يعود للمتجر تلقائياً إن لم يكن التطبيق مثبتاً
+    openBtn.href = 'intent://open?' + params +
+      '#Intent;scheme=qashami;package=com.turki.familyTreeApp;' +
+      'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.turki.familyTreeApp') + ';end';
+  } else {
+    openBtn.href = 'qashami://open?' + params;
+  }
+  openBtn.classList.remove('hidden');
+})();
+</script>
+</body>
+</html>
